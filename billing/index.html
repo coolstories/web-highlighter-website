@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — Web Highlighter</title>
+  <meta name="description" content="Web Highlighter is free forever. Go Pro for $2.99/month to unlock AI summaries, flashcards, quizzes, and chat — with a 2-week free trial.">
+  <meta name="theme-color" content="#FDFBF4">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Web Highlighter home">
+        <img src="../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#how">How it works</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#ai">AI</a>
+        <a href="../index.html#reviews">Reviews</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta-wrap">
+        <a class="btn btn-primary btn-nav" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">
+          <svg class="chrome-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8H21.5M8.55 14 3.8 5.8M15.45 14l-4.75 8.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Add to Chrome
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#ai">AI</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Add to Chrome — It's Free</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow reveal">Pricing</p>
+      <h1 class="reveal" style="--d:.06s">Serious reading is free.<br><span class="hl hl-yellow"><span>Superpowers are $2.99.</span></span></h1>
+      <p class="section-sub reveal" style="--d:.12s">Highlight forever for free. When you're ready to turn highlights into knowledge, Pro adds AI — with two weeks free to try it.</p>
+      <div class="toggle reveal" style="--d:.18s" role="tablist" aria-label="Billing period">
+        <button id="btnMonthly" role="tab" aria-selected="false">Monthly</button>
+        <button id="btnYearly" class="active" role="tab" aria-selected="true">Yearly <span class="save-pill">save 16%</span></button>
+      </div>
+    </section>
+
+    <section class="plans">
+      <div class="plan reveal">
+        <h2>Free</h2>
+        <p class="plan-tag">Everything you need to start remembering.</p>
+        <p class="plan-price">$0 <span class="per">forever</span></p>
+        <p class="plan-sub">No account. No card. No catch.</p>
+        <ul>
+          <li><span class="tick" style="--tc:var(--yellow)">✓</span><span><strong>One-click highlighting</strong> on any web page</span></li>
+          <li><span class="tick" style="--tc:var(--green)">✓</span><span><strong>6 colors</strong> + notes on every highlight</span></li>
+          <li><span class="tick" style="--tc:var(--pink)">✓</span><span><strong>Auto-save</strong> across tabs, sessions &amp; devices</span></li>
+          <li><span class="tick" style="--tc:var(--blue)">✓</span><span><strong>Instant search</strong> of your whole dashboard</span></li>
+          <li><span class="tick" style="--tc:var(--orange)">✓</span><span><strong>YouTube</strong> highlighting &amp; transcripts</span></li>
+          <li><span class="tick" style="--tc:var(--purple)">✓</span><span><strong>Export</strong> to Notion, Google Docs, Obsidian &amp; Markdown</span></li>
+        </ul>
+        <a class="btn" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Add to Chrome — Free</a>
+        <p class="plan-note">Installs in 10 seconds.</p>
+      </div>
+
+      <div class="plan featured reveal" style="--d:.08s">
+        <span class="plan-badge">Most popular</span>
+        <h2>Pro</h2>
+        <p class="plan-tag">Everything in Free, plus an AI study engine.</p>
+        <p class="plan-price"><span id="proPrice">$2.50</span> <span class="per">/ month</span></p>
+        <p class="plan-sub" id="proSub">Billed $29.99 yearly · that's two coffees</p>
+        <ul>
+          <li><span class="tick" style="--tc:var(--yellow)">✓</span><span><strong>AI summaries</strong> — pages of highlights, distilled</span></li>
+          <li><span class="tick" style="--tc:var(--green)">✓</span><span><strong>AI flashcards</strong> — with Anki-ready export</span></li>
+          <li><span class="tick" style="--tc:var(--pink)">✓</span><span><strong>AI quizzes</strong> — with Kahoot-ready export</span></li>
+          <li><span class="tick" style="--tc:var(--blue)">✓</span><span><strong>AI chat</strong> — ask questions across everything you've saved</span></li>
+          <li><span class="tick" style="--tc:var(--orange)">✓</span><span><strong>AI Auto Highlighter</strong> — marks the key ideas for you</span></li>
+        </ul>
+        <a class="btn btn-primary" id="proCta" href="#upgrade">Start your 2-week free trial</a>
+        <p class="plan-note">Free for 14 days, then <span id="proNote">$29.99/year</span>. Cancel anytime in two clicks.</p>
+      </div>
+    </section>
+
+    <div class="trial-strip reveal">
+      <div>🔒&nbsp; Payments handled securely by <strong>Stripe</strong> &nbsp;·&nbsp; 🧾&nbsp; Receipts by email &nbsp;·&nbsp; ✌️&nbsp; Cancel anytime, keep your highlights forever</div>
+    </div>
+
+    <section class="page-hero" id="upgrade">
+      <p class="eyebrow reveal">Upgrading</p>
+      <h1 class="reveal" style="--d:.06s">Go Pro in <span class="hl hl-green"><span>three clicks</span></span>.</h1>
+      <div class="mini-steps">
+        <div class="mini-step reveal">
+          <div>
+            <h3>Open the extension</h3>
+            <p>Click the <img src="../assets/icon.png" alt="Web Highlighter icon" style="width:16px;height:16px;vertical-align:-2px"> icon in your Chrome toolbar. Don't have it yet? <a href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Install it free</a> first.</p>
+          </div>
+        </div>
+        <div class="mini-step reveal" style="--d:.07s">
+          <div>
+            <h3>Hit “Upgrade to Pro”</h3>
+            <p>Pick monthly or yearly — secure Stripe checkout opens right from the popup.</p>
+          </div>
+        </div>
+        <div class="mini-step reveal" style="--d:.14s">
+          <div>
+            <h3>Enjoy two weeks on us</h3>
+            <p>Full Pro access starts immediately. Billing only begins after your 14-day trial — cancel before then and pay nothing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="center-cta">
+        <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Get Web Highlighter — Free</a>
+        <p class="fineprint">Already subscribed? Manage or cancel your plan anytime from the extension popup → <em>Manage subscription</em>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="../billing/">Pricing</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:nirvaangoel2@gmail.com">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Web Highlighter. Highlight the internet.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    (function () {
+      // Optional: paste Stripe Payment Links here to enable direct web checkout.
+      // Left empty, the Pro button scrolls to the in-extension upgrade steps.
+      var CHECKOUT = { monthly: "", yearly: "" };
+
+      var yearly = true;
+      var price = document.getElementById("proPrice");
+      var sub = document.getElementById("proSub");
+      var note = document.getElementById("proNote");
+      var cta = document.getElementById("proCta");
+      var bM = document.getElementById("btnMonthly");
+      var bY = document.getElementById("btnYearly");
+
+      function render() {
+        price.textContent = yearly ? "$2.50" : "$2.99";
+        sub.textContent = yearly ? "Billed $29.99 yearly · that's two coffees" : "Billed monthly · $35.88/year";
+        note.textContent = yearly ? "$29.99/year" : "$2.99/month";
+        bY.classList.toggle("active", yearly);
+        bM.classList.toggle("active", !yearly);
+        bY.setAttribute("aria-selected", String(yearly));
+        bM.setAttribute("aria-selected", String(!yearly));
+        var link = yearly ? CHECKOUT.yearly : CHECKOUT.monthly;
+        cta.href = link || "#upgrade";
+        cta.target = link ? "_blank" : "";
+      }
+      bM.addEventListener("click", function () { yearly = false; render(); });
+      bY.addEventListener("click", function () { yearly = true; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

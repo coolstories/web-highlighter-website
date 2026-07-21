@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You're Pro! — Web Highlighter</title>
+  <meta name="description" content="Your Web Highlighter Pro upgrade is complete. AI summaries, flashcards, quizzes, and chat are now unlocked.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FDFBF4">
+  <link rel="icon" type="image/png" href="../../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Web Highlighter home">
+        <img src="../../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../index.html#features">Features</a>
+        <a href="../../index.html#ai">AI</a>
+        <a href="../../index.html#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta-wrap">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html#features">Features</a>
+      <a href="../../index.html#ai">AI</a>
+      <a href="../../index.html#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow reveal" style="margin-top:30px">Payment confirmed</p>
+      <h1 class="reveal" style="--d:.06s">Welcome to <span class="hl hl-yellow"><span>Pro</span></span>.<br>Your highlights just got a brain.</h1>
+      <p class="section-sub reveal" style="--d:.12s">Your trial has started and every Pro feature is live right now. Stripe will email your receipt — nothing else to do here.</p>
+    </section>
+
+    <section class="unlock-grid">
+      <div class="unlock reveal">
+        <span class="tick" style="--tc:var(--yellow)">✓</span>
+        <div><h3>AI Summaries</h3><p>Distill a week of reading into the ideas worth keeping.</p></div>
+      </div>
+      <div class="unlock reveal" style="--d:.06s">
+        <span class="tick" style="--tc:var(--green)">✓</span>
+        <div><h3>AI Flashcards</h3><p>Auto-generated from your highlights, Anki-ready.</p></div>
+      </div>
+      <div class="unlock reveal" style="--d:.12s">
+        <span class="tick" style="--tc:var(--pink)">✓</span>
+        <div><h3>AI Quizzes</h3><p>Test yourself — or export straight to Kahoot.</p></div>
+      </div>
+      <div class="unlock reveal" style="--d:.18s">
+        <span class="tick" style="--tc:var(--blue)">✓</span>
+        <div><h3>AI Chat &amp; Auto Highlighter</h3><p>Ask your library anything; let AI mark key ideas for you.</p></div>
+      </div>
+    </section>
+
+    <section class="mini-steps" style="margin-top:clamp(44px,5vw,64px)">
+      <div class="mini-step reveal">
+        <div>
+          <h3>Open the extension popup</h3>
+          <p>Click the <img src="../../assets/icon.png" alt="Web Highlighter icon" style="width:16px;height:16px;vertical-align:-2px"> icon in your toolbar — your Pro badge is already waiting.</p>
+        </div>
+      </div>
+      <div class="mini-step reveal" style="--d:.07s">
+        <div>
+          <h3>Highlight something, then hit the AI tab</h3>
+          <p>Summaries, flashcards, quizzes, and chat now work on everything you save.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="center-cta">
+      <a class="btn btn-primary btn-lg" href="../../index.html">Back to the site</a>
+      <p class="fineprint">Manage or cancel anytime: extension popup → <em>Manage subscription</em>. Questions? <a href="mailto:nirvaangoel2@gmail.com">nirvaangoel2@gmail.com</a></p>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:clamp(80px,10vw,130px)">
+    <div class="footer-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="../../billing/">Pricing</a>
+        <a href="../../privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:nirvaangoel2@gmail.com">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Web Highlighter. Highlight the internet.</p>
+    </div>
+  </footer>
+
+  <script src="../../script.js"></script>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var colors = ["#FFDE38", "#8CE99A", "#FFB3D1", "#9BD3FF", "#FFC078", "#D0BFFF"];
+      var box = document.getElementById("confetti");
+      for (var i = 0; i < 48; i++) {
+        var el = document.createElement("i");
+        el.style.setProperty("--c", colors[i % colors.length]);
+        el.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "vw");
+        el.style.setProperty("--t", (2.6 + Math.random() * 2.4).toFixed(2) + "s");
+        el.style.setProperty("--dl", (Math.random() * 2).toFixed(2) + "s");
+        el.style.setProperty("--r0", Math.floor(Math.random() * 360) + "deg");
+        box.appendChild(el);
+      }
+      setTimeout(function () { box.remove(); }, 12000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Web Highlighter</title>
+  <meta name="description" content="Web Highlighter is installed. Make your first highlight in the next 30 seconds.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FDFBF4">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .toolbar-mock {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--paper-2); border: 2px solid var(--ink); border-radius: 14px;
+      padding: 10px 14px; margin-top: 14px; width: fit-content;
+      font-size: 14px; color: var(--ink-soft);
+    }
+    .toolbar-mock .slot {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 9px;
+    }
+    .toolbar-mock .slot.you { border-color: var(--ink); background: var(--yellow); animation: selectPulse 2.4s ease-in-out infinite; }
+    .toolbar-mock .slot img { width: 20px; height: 20px; }
+    .toolbar-mock svg { width: 18px; height: 18px; }
+    .practice {
+      max-width: 760px; margin: clamp(36px, 4vw, 52px) auto 0; padding: 0 28px;
+    }
+    .practice-card {
+      background: #fff; border: 2px solid var(--ink); border-radius: 24px;
+      box-shadow: var(--shadow-hard), var(--shadow-card);
+      padding: clamp(28px, 4vw, 44px);
+    }
+    .practice-card .fake-h { font-size: 24px; }
+    .practice-card p.body { font-size: 17.5px; line-height: 1.8; color: var(--ink-soft); margin-top: 12px; }
+    .practice-label {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 999px;
+      padding: 4px 12px; margin-bottom: 14px;
+    }
+    .shortcuts-card {
+      max-width: 640px; margin: 18px auto 0; padding: 22px 26px;
+      background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+      box-shadow: var(--shadow-card); text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Web Highlighter home">
+        <img src="../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#ai">AI</a>
+        <a href="../billing/">Pricing</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta-wrap">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#ai">AI</a>
+      <a href="../billing/">Pricing</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow reveal">🎉 &nbsp;Installed &amp; ready</p>
+      <h1 class="reveal" style="--d:.06s">Let's make your <span class="hl hl-yellow"><span>first highlight</span></span><br>in the next 30 seconds.</h1>
+      <p class="section-sub reveal" style="--d:.12s">Web Highlighter is live in your browser right now. Three tiny things and you're set for life.</p>
+    </section>
+
+    <section class="mini-steps">
+      <div class="mini-step reveal">
+        <div>
+          <h3>Pin it to your toolbar</h3>
+          <p>Click the puzzle piece <svg style="width:14px;height:14px;vertical-align:-2px" viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> in Chrome's toolbar, find <strong>Web Highlighter</strong>, and hit the pin 📌 — so it's always one click away.</p>
+          <div class="toolbar-mock" aria-hidden="true">
+            <span class="slot"><svg viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span>→</span>
+            <span class="slot you"><img src="../assets/icon.png" alt=""></span>
+            <span>that's you now</span>
+          </div>
+        </div>
+      </div>
+      <div class="mini-step reveal" style="--d:.07s">
+        <div>
+          <h3>Highlight the passage below</h3>
+          <p>Select any sentence in the practice card — the real extension will do its thing. Pick a color, add a note if you're feeling fancy.</p>
+        </div>
+      </div>
+      <div class="mini-step reveal" style="--d:.14s">
+        <div>
+          <h3>Open your dashboard</h3>
+          <p>Click the <img src="../assets/icon.png" alt="Web Highlighter icon" style="width:16px;height:16px;vertical-align:-2px"> icon (or press <span class="kbd" data-mod>Ctrl</span><span class="kbd">Shift</span><span class="kbd">J</span>) — your first highlight is already saved there. It will still be there in a year.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice">
+      <div class="practice-card reveal">
+        <span class="practice-label">Practice here — select some text</span>
+        <p class="fake-h" style="font-family:var(--font-display)">The Art of Remembering What You Read</p>
+        <p class="body">Here's a sentence worth keeping: the difference between people who read a lot and people who learn a lot is what they do in the three seconds after finding a good idea. Highlight this one. Go ahead — select it, pick yellow, and watch it land in your dashboard. That tiny habit, repeated across every article and video you ever open, is how a library gets built.</p>
+      </div>
+    </section>
+
+    <section class="page-hero" style="padding-top:clamp(60px,8vw,100px)">
+      <p class="eyebrow reveal">Power user in 10 seconds</p>
+      <h1 class="reveal" style="--d:.06s;font-size:clamp(30px,3.6vw,44px);max-width:28ch">Shortcuts worth <span class="hl hl-blue"><span>memorizing</span></span>.</h1>
+      <div class="shortcuts-card reveal" style="--d:.1s">
+        <div class="shortcut-row"><span>Highlight selected text</span><span><span class="kbd" data-mod>Ctrl</span><span class="kbd">Shift</span><span class="kbd">H</span></span></div>
+        <div class="shortcut-row"><span>Toggle the sidebar</span><span><span class="kbd" data-mod>Ctrl</span><span class="kbd">Shift</span><span class="kbd">J</span></span></div>
+        <div class="shortcut-row"><span>Highlight in green</span><span><span class="kbd" data-mod>Ctrl</span><span class="kbd">Shift</span><span class="kbd">G</span></span></div>
+        <div class="shortcut-row"><span>Highlight in blue</span><span><span class="kbd" data-mod>Ctrl</span><span class="kbd">Shift</span><span class="kbd">B</span></span></div>
+      </div>
+      <div class="center-cta">
+        <a class="btn btn-primary btn-lg" href="../billing/">Curious about the AI? See Pro →</a>
+        <p class="fineprint">Stuck or found a bug? <a href="mailto:nirvaangoel2@gmail.com">Email us</a> — a human reads every message.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" style="margin-top:clamp(80px,10vw,130px)">
+    <div class="footer-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="../billing/">Pricing</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:nirvaangoel2@gmail.com">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Web Highlighter. Highlight the internet.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    // Show ⌘ on Mac, Ctrl elsewhere
+    if (/Mac|iP(hone|ad|od)/.test(navigator.platform)) {
+      document.querySelectorAll(".kbd[data-mod]").forEach(function (k) { k.textContent = "⌘"; });
+    }
+  </script>
+</body>
+</html>

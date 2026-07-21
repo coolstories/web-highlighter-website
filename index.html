@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Highlighter — Read anything. Remember everything.</title>
+  <meta name="description" content="Highlight & annotate any web page, save notes, and turn them into AI summaries, flashcards & quizzes. Free Chrome extension, no account needed.">
+  <meta property="og:title" content="Web Highlighter — Read anything. Remember everything.">
+  <meta property="og:description" content="Highlight any web page or YouTube video, save it forever, and let AI turn your highlights into summaries, flashcards & quizzes.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FDFBF4">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====================== NAV ====================== -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Web Highlighter home">
+        <img src="assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#demo">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#ai">AI</a>
+        <a href="#reviews">Reviews</a>
+        <a href="billing/">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta-wrap">
+        <a class="btn btn-primary btn-nav" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">
+          <svg class="chrome-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8H21.5M8.55 14 3.8 5.8M15.45 14l-4.75 8.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Add to Chrome
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#how">How it works</a>
+      <a href="#demo">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#ai">AI</a>
+      <a href="#reviews">Reviews</a>
+      <a href="billing/">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Add to Chrome — It's Free</a>
+    </div>
+  </header>
+
+  <!-- ====================== HERO ====================== -->
+  <main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <a class="chip reveal" href="#reviews">
+          <span class="chip-stars" aria-hidden="true">★★★★★</span>
+          <span><strong>4.6</strong> on the Chrome Web Store&nbsp;·&nbsp;1,000+ readers</span>
+        </a>
+        <h1 class="reveal" style="--d:.08s">Read anything.<br><span class="hl hl-yellow"><span>Remember everything.</span></span></h1>
+        <p class="lede reveal" style="--d:.16s">Select text on any web page — or any YouTube video — and it's highlighted, annotated, and saved to your dashboard forever. Then let AI turn it all into summaries, flashcards, and quizzes.</p>
+        <div class="cta-row reveal" style="--d:.24s">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">
+            <svg class="chrome-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8H21.5M8.55 14 3.8 5.8M15.45 14l-4.75 8.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Add to Chrome — It's Free
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#demo">Try it right here ↓</a>
+        </div>
+        <p class="risk-free reveal" style="--d:.3s">Free forever plan&nbsp;·&nbsp;No account needed&nbsp;·&nbsp;Installs in 10 seconds</p>
+      </div>
+
+      <!-- Animated browser mockup -->
+      <div class="hero-visual reveal" style="--d:.2s" aria-hidden="true">
+        <div class="browser" id="heroBrowser">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="urlbar">longform-article-you-love.com</span>
+            <span class="ext-slot"><img src="assets/icon.png" alt=""></span>
+          </div>
+          <div class="browser-body">
+            <p class="fake-h">Why We Forget Most of What We Read</p>
+            <p class="fake-p">Within twenty-four hours, the average reader forgets <span class="hl-t" data-c="y">up to 70% of new information</span> they encounter online.</p>
+            <p class="fake-p">Researchers call it the forgetting curve — and the antidote is surprisingly simple: <span class="hl-t" data-c="g">actively marking what matters</span> while you read.</p>
+            <p class="fake-p">Readers who highlight and revisit key passages <span class="hl-t" data-c="p">retain dramatically more</span> than those who read passively.</p>
+            <div class="mini-palette" id="miniPalette">
+              <span style="--c:#FFDE38"></span><span style="--c:#8CE99A"></span><span style="--c:#FFB3D1"></span><span style="--c:#9BD3FF"></span><span style="--c:#FFC078"></span><span style="--c:#D0BFFF"></span>
+            </div>
+          </div>
+          <div class="saved-toast" id="savedToast">✓ Saved to your dashboard</div>
+        </div>
+        <div class="dash-card" id="dashCard">
+          <div class="dash-head">
+            <img src="assets/icon.png" alt="">
+            <span>Your highlights</span>
+            <span class="dash-count" id="dashCount">0</span>
+          </div>
+          <ul class="dash-list" id="dashList"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Highlight&nbsp;·&nbsp;Annotate&nbsp;·&nbsp;Remember&nbsp;·&nbsp;Summarize&nbsp;·&nbsp;Quiz yourself&nbsp;·&nbsp;Export anywhere&nbsp;·&nbsp;</span>
+        <span>Highlight&nbsp;·&nbsp;Annotate&nbsp;·&nbsp;Remember&nbsp;·&nbsp;Summarize&nbsp;·&nbsp;Quiz yourself&nbsp;·&nbsp;Export anywhere&nbsp;·&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== STATS ====================== -->
+  <section class="stats" id="stats">
+    <div class="stats-inner">
+      <div class="stat reveal"><span class="stat-n" data-count="4.6" data-decimals="1">0</span><span class="stat-l">stars on the Chrome Web Store</span></div>
+      <div class="stat reveal" style="--d:.08s"><span class="stat-n"><span data-count="1000">0</span>+</span><span class="stat-l">readers &amp; students on board</span></div>
+      <div class="stat reveal" style="--d:.16s"><span class="stat-n" data-count="55">0</span><span class="stat-l">languages supported</span></div>
+      <div class="stat reveal" style="--d:.24s"><span class="stat-n" data-count="6">0</span><span class="stat-l">highlight colors to think in</span></div>
+    </div>
+  </section>
+
+  <!-- ====================== HOW IT WORKS ====================== -->
+  <section class="how" id="how">
+    <div class="section-head">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="reveal" style="--d:.06s">Three seconds to a <span class="hl hl-green"><span>second brain</span></span>.</h2>
+      <p class="section-sub reveal" style="--d:.12s">No setup. No account. No friction. Just read like you always do.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-visual">
+          <p>The most important sentence <span class="select-anim">you've read all week.</span></p>
+        </div>
+        <h3>Select any text</h3>
+        <p>On any website, article, PDF page, or YouTube transcript. If you can read it, you can keep it.</p>
+      </div>
+      <div class="step reveal" style="--d:.1s">
+        <div class="step-num">2</div>
+        <div class="step-visual">
+          <div class="palette-anim">
+            <span style="--c:#FFDE38" class="pop-1"></span>
+            <span style="--c:#8CE99A" class="pop-2"></span>
+            <span style="--c:#FFB3D1" class="pop-3"></span>
+            <span style="--c:#9BD3FF" class="pop-4"></span>
+            <span style="--c:#FFC078" class="pop-5"></span>
+            <span style="--c:#D0BFFF" class="pop-6"></span>
+          </div>
+        </div>
+        <h3>Pick a color</h3>
+        <p>Six colors to code your thinking — key ideas, questions, quotes, to-dos. Add a note if you like.</p>
+      </div>
+      <div class="step reveal" style="--d:.2s">
+        <div class="step-num">3</div>
+        <div class="step-visual">
+          <div class="saved-anim">
+            <span class="saved-check">✓</span> Saved. Forever.
+          </div>
+        </div>
+        <h3>It's saved — everywhere</h3>
+        <p>Auto-saved across tabs, sessions, and devices. Come back in a year; your highlights are still there.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== INTERACTIVE DEMO ====================== -->
+  <section class="demo" id="demo">
+    <div class="demo-card reveal">
+      <div class="section-head tight">
+        <p class="eyebrow">Try it right now</p>
+        <h2>Don't take our word for it. <span class="hl hl-pink"><span>Select something.</span></span></h2>
+        <p class="section-sub">Pick a color, then select any text in the passage below — exactly like the real extension.</p>
+      </div>
+      <div class="demo-toolbar" role="toolbar" aria-label="Highlight colors">
+        <button class="swatch active" data-color="#FFDE38" style="--c:#FFDE38" aria-label="Yellow"></button>
+        <button class="swatch" data-color="#8CE99A" style="--c:#8CE99A" aria-label="Green"></button>
+        <button class="swatch" data-color="#FFB3D1" style="--c:#FFB3D1" aria-label="Pink"></button>
+        <button class="swatch" data-color="#9BD3FF" style="--c:#9BD3FF" aria-label="Blue"></button>
+        <button class="swatch" data-color="#FFC078" style="--c:#FFC078" aria-label="Orange"></button>
+        <button class="swatch" data-color="#D0BFFF" style="--c:#D0BFFF" aria-label="Purple"></button>
+        <span class="demo-hint" id="demoHint">← choose, then select text below</span>
+      </div>
+      <div class="demo-text" id="demoText">
+        <p>Most of what you read this week will be gone by next week. Not because it wasn't valuable — but because your brain was never designed to store everything it sees. It was designed to notice what matters.</p>
+        <p>Highlighting is how you tell your brain: this matters. And when those highlights are saved, searchable, and reviewable, reading stops being entertainment and starts being an investment.</p>
+        <p>That's the whole idea behind Web Highlighter. Every article, every video, every idea you mark — waiting for you, exactly where you left it.</p>
+      </div>
+      <div class="demo-footer">
+        <span class="demo-counter" id="demoCounter">0 highlights made</span>
+        <span class="demo-tip">Tip: click a highlight to erase it</span>
+      </div>
+      <div class="demo-cta" id="demoCta">
+        <p><strong>Feels good, right?</strong> Now imagine that on everything you read.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Get the real thing — Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== FEATURES ====================== -->
+  <section class="features" id="features">
+    <div class="section-head">
+      <p class="eyebrow reveal">Features</p>
+      <h2 class="reveal" style="--d:.06s">Everything a serious reader needs.<br><span class="dim">Nothing they don't.</span></h2>
+    </div>
+    <div class="feature-grid">
+      <article class="fcard reveal" style="--fc:#FFDE38">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><path d="M4 20h16M9.5 15.5 5 20l1-4.5L15.5 6a2.1 2.1 0 0 1 3 3L9 18.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>One-click highlighting</h3>
+        <p>Select, click, done. No pop-ups, no sign-up walls, no interruptions to your reading flow.</p>
+      </article>
+      <article class="fcard reveal" style="--fc:#FFB3D1;--d:.06s">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="currentColor"/></svg></div>
+        <h3>YouTube highlighting</h3>
+        <p>Highlight moments in videos and save full transcripts. The only notebook that works at 2× speed.</p>
+      </article>
+      <article class="fcard reveal" style="--fc:#9BD3FF;--d:.12s">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Instant search</h3>
+        <p>“Where did I read that?” is no longer a question. Search every highlight and note in milliseconds.</p>
+      </article>
+      <article class="fcard reveal" style="--fc:#8CE99A;--d:.06s">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 4-4m-4 4-4-4M4 21h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Export anywhere</h3>
+        <p>One click to Notion, Google Docs, Obsidian, or Markdown. Your highlights belong to you.</p>
+      </article>
+      <article class="fcard reveal" style="--fc:#FFC078;--d:.12s">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><path d="M17 3a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4M7 3a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 12h8m-8-3.5h8M8 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Notes &amp; annotations</h3>
+        <p>Attach your own thinking to any highlight. Future-you gets the quote <em>and</em> the context.</p>
+      </article>
+      <article class="fcard reveal" style="--fc:#D0BFFF;--d:.18s">
+        <div class="fcard-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6.5v5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 11.5 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Private by design</h3>
+        <p>Local-first storage. No tracking, no data selling, no account required. Your reading is your business.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====================== AI SECTION (dark) ====================== -->
+  <section class="ai" id="ai">
+    <div class="ai-inner">
+      <div class="section-head">
+        <p class="eyebrow light reveal">The unfair advantage</p>
+        <h2 class="reveal" style="--d:.06s">Stop collecting. <span class="hl hl-yellow"><span>Start learning.</span></span></h2>
+        <p class="section-sub reveal" style="--d:.12s">Highlights that just sit there are bookmarks with extra steps. Web Highlighter's built-in AI turns yours into knowledge that sticks.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="ai-card reveal">
+          <p class="ai-tag" style="--c:#FFDE38">AI Summaries</p>
+          <h3>A page of reading, three lines of insight</h3>
+          <div class="ai-summary">
+            <div class="sum-line w90"></div>
+            <div class="sum-line w75"></div>
+            <div class="sum-line w60"></div>
+            <p class="ai-quote">“Distills everything you highlighted this week into the ideas worth keeping.”</p>
+          </div>
+        </div>
+        <div class="ai-card reveal" style="--d:.08s">
+          <p class="ai-tag" style="--c:#8CE99A">AI Flashcards</p>
+          <h3>Tap the card — really</h3>
+          <button class="flashcard" id="flashcard" aria-label="Flip flashcard">
+            <span class="fc-face fc-front">
+              <em>Question</em>
+              What % of new information do readers forget within 24 hours?
+              <small>tap to flip</small>
+            </span>
+            <span class="fc-face fc-back">
+              <em>Answer</em>
+              Up to 70% — unless they actively review it.
+              <small>made from your highlights, automatically</small>
+            </span>
+          </button>
+        </div>
+        <div class="ai-card reveal" style="--d:.16s">
+          <p class="ai-tag" style="--c:#FFB3D1">AI Quizzes</p>
+          <h3>Test yourself — go on</h3>
+          <div class="quiz" id="quiz">
+            <p class="quiz-q">The best time to review a highlight is…</p>
+            <button class="quiz-opt" data-ok="false">Never, hoarding is the point</button>
+            <button class="quiz-opt" data-ok="true">Before you forget it — spaced review</button>
+            <button class="quiz-opt" data-ok="false">In a panic, night before the exam</button>
+            <p class="quiz-result" id="quizResult"></p>
+          </div>
+        </div>
+        <div class="ai-card ai-chat reveal" style="--d:.24s">
+          <p class="ai-tag" style="--c:#9BD3FF">AI Chat</p>
+          <h3>Ask your highlights anything</h3>
+          <div class="chat">
+            <div class="chat-msg user">What did I save about the forgetting curve?</div>
+            <div class="chat-msg bot">You highlighted 3 passages — the key one: memory decays fastest in the first 24 hours, so quick reviews beat long cramming. Want a flashcard set from these?</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-cta reveal">
+        <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Give your highlights a brain — Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== REVIEWS ====================== -->
+  <section class="reviews" id="reviews">
+    <div class="section-head">
+      <p class="eyebrow reveal">From the Chrome Web Store</p>
+      <h2 class="reveal" style="--d:.06s">Readers <span class="hl hl-blue"><span>love</span></span> it. <span class="score">4.6&nbsp;/&nbsp;5</span></h2>
+    </div>
+    <div class="review-grid">
+      <figure class="rcard reveal">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“Probably the best highlighter/web annotator I have ever used. Thanks so much developer!”</blockquote>
+        <figcaption>Amar G. — Chrome Web Store</figcaption>
+      </figure>
+      <figure class="rcard reveal" style="--d:.07s">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“Honestly, this is the first highlighter extension I've used that actually feels lightweight and doesn't clutter my browser while I'm trying to study.”</blockquote>
+        <figcaption>Cortex — Chrome Web Store</figcaption>
+      </figure>
+      <figure class="rcard reveal" style="--d:.14s">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“A very useful plugin that lets you annotate and highlight text directly on web pages — exactly what I've been looking for.”</blockquote>
+        <figcaption>罗冉 — Chrome Web Store</figcaption>
+      </figure>
+      <figure class="rcard reveal" style="--d:.21s">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“Lightweight and fast, small on screen properties — doesn't use much screen space. Perfect.”</blockquote>
+        <figcaption>Eran A. — Chrome Web Store</figcaption>
+      </figure>
+      <figure class="rcard reveal" style="--d:.28s">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“So easy to use. It works seamlessly.”</blockquote>
+        <figcaption>Olusola O. — Chrome Web Store</figcaption>
+      </figure>
+      <figure class="rcard reveal" style="--d:.35s">
+        <p class="rstars" aria-label="5 stars">★★★★★</p>
+        <blockquote>“This is my favorite highlighter yet!”</blockquote>
+        <figcaption>Komal G. — Chrome Web Store</figcaption>
+      </figure>
+    </div>
+    <p class="reviews-link reveal"><a href="https://chromewebstore.google.com/detail/iidnjopbpjceklnlhcgagghohffaingn/reviews" target="_blank" rel="noopener">Read all reviews on the Chrome Web Store →</a></p>
+  </section>
+
+  <!-- ====================== FAQ ====================== -->
+  <section class="faq" id="faq">
+    <div class="section-head">
+      <p class="eyebrow reveal">FAQ</p>
+      <h2 class="reveal" style="--d:.06s">Questions, <span class="hl hl-orange"><span>answered</span></span>.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Is Web Highlighter free?</summary>
+        <div class="faq-a"><p>Yes — highlighting, notes, search, and your dashboard are free forever, with no account required. Optional AI power features (summaries, flashcards, quizzes, chat) are available as in-app upgrades.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--d:.05s">
+        <summary>Do I need to create an account?</summary>
+        <div class="faq-a"><p>No. Install it and start highlighting immediately. Your highlights are stored local-first, right in your browser.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--d:.1s">
+        <summary>Where are my highlights stored? Is my data private?</summary>
+        <div class="faq-a"><p>Web Highlighter is local-first: your highlights live on your device. There's no tracking and no data selling — your reading habits are nobody's business but yours. See the <a href="privacy-policy.html">privacy policy</a> for details.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--d:.15s">
+        <summary>Does it really work on YouTube?</summary>
+        <div class="faq-a"><p>Yes — highlight key moments in videos and save transcripts, so lectures and tutorials become searchable notes just like articles.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--d:.2s">
+        <summary>Can I get my highlights out?</summary>
+        <div class="faq-a"><p>Absolutely. Export to Notion, Google Docs, Obsidian, or plain Markdown in one click. No lock-in, ever.</p></div>
+      </details>
+      <details class="faq-item reveal" style="--d:.25s">
+        <summary>Will my highlights still be there when I come back?</summary>
+        <div class="faq-a"><p>Yes. Highlights auto-save across tabs, sessions, and devices. Close the tab, restart your computer, come back next month — everything is exactly where you left it.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ====================== FINAL CTA ====================== -->
+  <section class="final">
+    <div class="final-inner">
+      <h2 class="reveal">The best time to start remembering<br>what you read was a year ago.<br><span class="final-em">The second best time is now.</span></h2>
+      <div class="reveal" style="--d:.1s">
+        <a class="btn btn-ink btn-xl" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">
+          <svg class="chrome-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8H21.5M8.55 14 3.8 5.8M15.45 14l-4.75 8.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Add to Chrome — It's Free
+        </a>
+        <p class="final-note">★ 4.6 rated · 10-second install · No account needed</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="" class="brand-icon">
+        <span class="brand-name">Web&nbsp;Highlighter</span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="billing/">Pricing</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:nirvaangoel2@gmail.com">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Web Highlighter. Highlight the internet.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
