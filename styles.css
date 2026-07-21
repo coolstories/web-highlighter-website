@@ -634,6 +634,71 @@ section { scroll-margin-top: var(--nav-h); }
 .footer-copy { font-size: 13.5px; color: rgba(253,251,244,.45); width: 100%; text-align: center; margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(253,251,244,.12); }
 
 /* ============================================================
+   SELECT-ANYWHERE HIGHLIGHTING (homepage)
+   ============================================================ */
+.sel-pop {
+  position: fixed; z-index: 1300;
+  display: flex; gap: 8px; align-items: center;
+  background: var(--ink); padding: 10px 12px; border-radius: 14px;
+  box-shadow: 0 14px 36px -10px rgba(22,21,15,.55);
+  opacity: 0; transform: translateY(6px) scale(.9); pointer-events: none;
+  transition: opacity .18s var(--ease-out), transform .18s var(--ease-spring);
+}
+.sel-pop.show { opacity: 1; transform: none; pointer-events: auto; }
+.sel-pop button {
+  width: 22px; height: 22px; border-radius: 50%; padding: 0;
+  background: var(--c); border: 1.5px solid rgba(255,255,255,.45);
+  cursor: pointer;
+  transition: transform .15s var(--ease-spring), border-color .15s;
+}
+.sel-pop button:hover { transform: scale(1.28); border-color: #fff; }
+
+mark.page-mark {
+  background: var(--c, var(--yellow)); color: var(--ink);
+  border-radius: 3px; padding: 0.02em 0.06em;
+  cursor: pointer;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  animation: markIn .35s var(--ease-out);
+}
+
+.mini-saved {
+  position: fixed; z-index: 1300;
+  background: var(--ink); color: var(--paper);
+  font-size: 11.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 8px;
+  pointer-events: none;
+  animation: miniSaved 1s var(--ease-out) forwards;
+}
+@keyframes miniSaved {
+  0% { opacity: 0; transform: translateY(5px) scale(.8); }
+  18% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+.hl-snack {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 140%);
+  z-index: 1250;
+  display: flex; gap: 16px; align-items: center;
+  background: var(--ink); color: var(--paper);
+  padding: 12px 12px 12px 22px; border-radius: 18px;
+  box-shadow: 0 18px 44px -12px rgba(22,21,15,.6);
+  font-size: 14.5px; font-weight: 500;
+  max-width: calc(100vw - 40px);
+  transition: transform .55s var(--ease-spring);
+}
+.hl-snack.show { transform: translate(-50%, 0); }
+.hl-snack strong { color: var(--yellow); }
+.hl-snack .btn { box-shadow: none; padding: 10px 16px; font-size: 14px; border-radius: 11px; flex: none; }
+.snack-x {
+  background: none; border: 0; color: rgba(253,251,244,.55);
+  font-size: 20px; line-height: 1; padding: 4px 8px; cursor: pointer;
+}
+.snack-x:hover { color: #fff; }
+
+.hero-marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ============================================================
    SUBPAGES (billing / success / welcome)
    ============================================================ */
 .page-hero { padding: calc(var(--nav-h) + clamp(48px, 7vh, 84px)) 28px 0; text-align: center; }

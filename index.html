@@ -62,7 +62,7 @@
       <div class="hero-copy">
         <a class="chip reveal" href="#reviews">
           <span class="chip-stars" aria-hidden="true">★★★★★</span>
-          <span><strong>4.6</strong> on the Chrome Web Store&nbsp;·&nbsp;1,000+ readers</span>
+          <span><strong>4.7</strong> on the Chrome Web Store&nbsp;·&nbsp;1,000+ readers</span>
         </a>
         <h1 class="reveal" style="--d:.08s">Read anything.<br><span class="hl hl-yellow"><span>Remember everything.</span></span></h1>
         <p class="lede reveal" style="--d:.16s">Select text on any web page — or any YouTube video — and it's highlighted, annotated, and saved to your dashboard forever. Then let AI turn it all into summaries, flashcards, and quizzes.</p>
@@ -116,7 +116,7 @@
   <!-- ====================== STATS ====================== -->
   <section class="stats" id="stats">
     <div class="stats-inner">
-      <div class="stat reveal"><span class="stat-n" data-count="4.6" data-decimals="1">0</span><span class="stat-l">stars on the Chrome Web Store</span></div>
+      <div class="stat reveal"><span class="stat-n" data-count="4.7" data-decimals="1">0</span><span class="stat-l">stars on the Chrome Web Store</span></div>
       <div class="stat reveal" style="--d:.08s"><span class="stat-n"><span data-count="1000">0</span>+</span><span class="stat-l">readers &amp; students on board</span></div>
       <div class="stat reveal" style="--d:.16s"><span class="stat-n" data-count="55">0</span><span class="stat-l">languages supported</span></div>
       <div class="stat reveal" style="--d:.24s"><span class="stat-n" data-count="6">0</span><span class="stat-l">highlight colors to think in</span></div>
@@ -305,7 +305,7 @@
   <section class="reviews" id="reviews">
     <div class="section-head">
       <p class="eyebrow reveal">From the Chrome Web Store</p>
-      <h2 class="reveal" style="--d:.06s">Readers <span class="hl hl-blue"><span>love</span></span> it. <span class="score">4.6&nbsp;/&nbsp;5</span></h2>
+      <h2 class="reveal" style="--d:.06s">Readers <span class="hl hl-blue"><span>love</span></span> it. <span class="score">4.7&nbsp;/&nbsp;5</span></h2>
     </div>
     <div class="review-grid">
       <figure class="rcard reveal">
@@ -385,7 +385,7 @@
           <svg class="chrome-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8H21.5M8.55 14 3.8 5.8M15.45 14l-4.75 8.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           Add to Chrome — It's Free
         </a>
-        <p class="final-note">★ 4.6 rated · 10-second install · No account needed</p>
+        <p class="final-note">★ 4.7 rated · 10-second install · No account needed</p>
       </div>
     </div>
   </section>
@@ -407,6 +407,21 @@
       <p class="footer-copy">© 2026 Web Highlighter. Highlight the internet.</p>
     </div>
   </footer>
+
+  <!-- select-anywhere highlighting: floating palette + conversion snackbar -->
+  <div class="sel-pop" id="selPop" role="toolbar" aria-label="Highlight this selection">
+    <button data-color="#FFDE38" style="--c:#FFDE38" aria-label="Highlight yellow"></button>
+    <button data-color="#8CE99A" style="--c:#8CE99A" aria-label="Highlight green"></button>
+    <button data-color="#FFB3D1" style="--c:#FFB3D1" aria-label="Highlight pink"></button>
+    <button data-color="#9BD3FF" style="--c:#9BD3FF" aria-label="Highlight blue"></button>
+    <button data-color="#FFC078" style="--c:#FFC078" aria-label="Highlight orange"></button>
+    <button data-color="#D0BFFF" style="--c:#D0BFFF" aria-label="Highlight purple"></button>
+  </div>
+  <div class="hl-snack" id="hlSnack" role="status">
+    <span>You've made <strong id="snackN">3</strong> highlights on this page — imagine every article you read.</span>
+    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/web-highlighter-highlight/iidnjopbpjceklnlhcgagghohffaingn" target="_blank" rel="noopener">Add to Chrome — Free</a>
+    <button class="snack-x" id="snackX" aria-label="Dismiss">×</button>
+  </div>
 
   <script src="script.js"></script>
 </body>

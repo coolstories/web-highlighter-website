@@ -279,3 +279,147 @@
     });
   });
 })();
+
+/* Homepage extras: select-anywhere highlighting, hero tilt */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- select-anywhere highlighting ---------------- */
+  var pop = document.getElementById("selPop");
+  if (pop) {
+    var demoText = document.getElementById("demoText");
+    var snack = document.getElementById("hlSnack");
+    var snackN = document.getElementById("snackN");
+    var snackX = document.getElementById("snackX");
+    var mainEl = document.querySelector("main");
+    var BLOCKS = "p, h1, h2, h3, blockquote, figcaption, li, summary";
+    var savedRange = null;
+    var pageMarks = 0;
+    var snackShown = false;
+
+    var hidePop = function () {
+      pop.classList.remove("show");
+      savedRange = null;
+    };
+
+    var maybeShow = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest("#selPop")) return;
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount || !String(sel).trim()) { hidePop(); return; }
+      var range = sel.getRangeAt(0);
+      var node = range.commonAncestorContainer;
+      var el = node.nodeType === 1 ? node : node.parentElement;
+      if (!el || !el.closest) { hidePop(); return; }
+      // single text block inside <main>, not the demo card (it has its own flow),
+      // and nothing interactive — keeps the DOM safe to wrap
+      var block = el.closest(BLOCKS);
+      if (!block || !mainEl.contains(block) ||
+          (demoText && demoText.contains(block)) ||
+          el.closest("a, button, .btn, .demo-toolbar")) { hidePop(); return; }
+      savedRange = range.cloneRange();
+      pop.classList.add("show");
+      var r = range.getBoundingClientRect();
+      var x = Math.min(Math.max(10, r.left + r.width / 2 - pop.offsetWidth / 2), innerWidth - pop.offsetWidth - 10);
+      var y = r.top - pop.offsetHeight - 10;
+      if (y < 84) y = r.bottom + 10; // don't collide with the fixed nav
+      pop.style.left = x + "px";
+      pop.style.top = y + "px";
+    };
+
+    document.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "touch") return; // native selection UI owns touch
+      setTimeout(function () { maybeShow(e); }, 10);
+    });
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "Escape") { hidePop(); return; }
+      if (e.shiftKey || e.key === "Shift") setTimeout(function () { maybeShow(e); }, 10);
+    });
+    addEventListener("scroll", hidePop, { passive: true });
+
+    pop.querySelectorAll("button").forEach(function (b) {
+      // keep the selection alive while clicking the palette
+      b.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+      b.addEventListener("click", function () {
+        if (!savedRange) return;
+        var mark = document.createElement("mark");
+        mark.className = "page-mark";
+        mark.style.setProperty("--c", b.dataset.color);
+        try {
+          mark.appendChild(savedRange.extractContents());
+          savedRange.insertNode(mark);
+        } catch (err) { hidePop(); return; }
+        mark.querySelectorAll("mark").forEach(function (m) {
+          while (m.firstChild) m.parentNode.insertBefore(m.firstChild, m);
+          m.remove();
+        });
+        var sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+
+        var mr = mark.getBoundingClientRect();
+        var chip = document.createElement("div");
+        chip.className = "mini-saved";
+        chip.textContent = "Saved ✓";
+        chip.style.left = Math.max(10, Math.min(mr.right - 24, innerWidth - 90)) + "px";
+        chip.style.top = Math.max(10, mr.top - 32) + "px";
+        document.body.appendChild(chip);
+        setTimeout(function () { chip.remove(); }, 1050);
+
+        hidePop();
+        pageMarks++;
+        if (pageMarks >= 3 && !snackShown && snack) {
+          snackShown = true;
+          snackN.textContent = String(pageMarks);
+          setTimeout(function () { snack.classList.add("show"); }, 400);
+        }
+      });
+    });
+
+    // click a highlight to erase it
+    document.addEventListener("click", function (e) {
+      var m = e.target.closest && e.target.closest("mark.page-mark");
+      if (!m) return;
+      var sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return; // selecting, not clicking
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      m.remove();
+      parent.normalize();
+      pageMarks = Math.max(0, pageMarks - 1);
+    });
+
+    if (snackX) snackX.addEventListener("click", function () { snack.classList.remove("show"); });
+  }
+
+  /* ---------------- hero mockup tilt ---------------- */
+  var vis = document.querySelector(".hero-visual");
+  var browser = document.getElementById("heroBrowser");
+  var dash = document.getElementById("dashCard");
+  if (vis && browser && !reduceMotion && matchMedia("(hover: hover)").matches) {
+    var raf = null, tx = 0, ty = 0;
+    var apply = function () {
+      raf = null;
+      browser.style.transform =
+        "perspective(950px) rotateX(" + (-ty * 4.5).toFixed(2) + "deg) rotateY(" + (tx * 5.5).toFixed(2) + "deg)";
+      if (dash) dash.style.transform =
+        "rotate(1.5deg) translate(" + (tx * -8).toFixed(1) + "px," + (ty * -6).toFixed(1) + "px)";
+    };
+    vis.addEventListener("pointermove", function (e) {
+      var r = vis.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    vis.addEventListener("pointerenter", function () {
+      browser.style.transition = "";
+      if (dash) dash.style.transition = "";
+    });
+    vis.addEventListener("pointerleave", function () {
+      tx = 0; ty = 0;
+      browser.style.transition = "transform .6s cubic-bezier(.22,.9,.3,1)";
+      if (dash) dash.style.transition = "transform .6s cubic-bezier(.22,.9,.3,1)";
+      apply();
+    });
+  }
+})();
