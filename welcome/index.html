@@ -46,33 +46,31 @@
       background: #fff; border: 2px solid var(--ink); border-radius: 18px;
       box-shadow: var(--shadow-card); text-align: left;
     }
-    /* highlighter-cursor ink layer */
-    #ink {
-      position: fixed; inset: 0; width: 100vw; height: 100vh;
-      pointer-events: none; z-index: 1500;
-      mix-blend-mode: multiply;
+    /* the invisible hand: a pen highlights the headline on load */
+    #pen {
+      position: absolute; width: 60px; height: 60px;
+      left: -16px; top: -22px; z-index: 3;
+      pointer-events: none; opacity: 0;
+      filter: drop-shadow(0 8px 10px rgba(22,21,15,.28));
     }
-    .ink-hint {
-      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px);
-      z-index: 1600; pointer-events: none;
+    .hl .hl-toast {
+      position: absolute; left: calc(100% + 14px); top: 50%; z-index: 3;
       background: var(--ink); color: var(--paper);
-      font-size: 14px; font-weight: 600;
-      padding: 11px 20px; border-radius: 999px;
-      box-shadow: 0 12px 30px -10px rgba(22,21,15,.5);
-      opacity: 0;
-      animation: hintIn .6s var(--ease-spring) 1.4s forwards;
-      transition: opacity .5s, transform .5s;
-      max-width: calc(100vw - 48px); text-align: center;
+      font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      letter-spacing: 0; white-space: nowrap;
+      padding: 8px 13px; border-radius: 10px;
+      box-shadow: 0 10px 26px -8px rgba(22,21,15,.45);
+      opacity: 0; transform: translateY(-50%) scale(.8);
+      transition: opacity .35s var(--ease-out), transform .35s var(--ease-spring);
+      pointer-events: none;
     }
-    @keyframes hintIn { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
-    .ink-hint.bye { opacity: 0 !important; transform: translateX(-50%) translateY(20px); animation: none; }
-    @media (prefers-reduced-motion: reduce), (hover: none) { .ink-hint { display: none; } }
+    .hl .hl-toast.show { opacity: 1; transform: translateY(-50%) scale(1); }
+    /* JS holds the sweep back until the pen starts moving, then drives it */
+    .page-hero .hl.hold::before { transform: skew(-6deg, -0.4deg) scaleX(0); transition: none; }
+    .page-hero .hl.sweep::before { transition: transform .95s linear; transform: skew(-6deg, -0.4deg) scaleX(1); }
   </style>
 </head>
 <body>
-
-  <canvas id="ink" aria-hidden="true"></canvas>
-  <div class="ink-hint" id="inkHint" aria-hidden="true">🖍️ Your cursor is a highlighter now — scribble anywhere</div>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
@@ -103,7 +101,7 @@
   <main>
     <section class="page-hero">
       <p class="eyebrow reveal">🎉 &nbsp;Installed &amp; ready</p>
-      <h1 class="reveal" style="--d:.06s">Let's make your <span class="hl hl-yellow"><span>first highlight</span></span><br>in the next 30 seconds.</h1>
+      <h1 class="reveal" style="--d:.06s">Let's make your <span class="hl hl-yellow" id="heroHl"><span>first highlight</span><img id="pen" src="../assets/icon.png" alt=""><span class="hl-toast" id="hlToast">Saved ✓</span></span><br>in the next 30 seconds.</h1>
       <p class="section-sub reveal" style="--d:.12s">Web Highlighter is live in your browser right now. Three tiny things and you're set for life.</p>
     </section>
 
@@ -181,122 +179,74 @@
       document.querySelectorAll(".kbd[data-mod]").forEach(function (k) { k.textContent = "⌘"; });
     }
 
-    // Install celebration — your cursor is a highlighter.
-    // Mouse movement lays down marker ink that fades like it's drying;
-    // on load, a scripted stroke circles "first highlight".
+    // Install celebration — an invisible hand highlights the headline.
+    // The brand pen glides across "first highlight", painting the marker
+    // stroke in real time, lifts off, and a "Saved" toast confirms it.
+    // Runs once; mobile and reduced-motion users get the static highlight.
     (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var small = window.matchMedia("(max-width: 640px)").matches;
+      var hl = document.getElementById("heroHl");
+      var pen = document.getElementById("pen");
+      var toast = document.getElementById("hlToast");
+      if (!hl || !pen || reduce || small || !pen.animate) return;
 
-      var canvas = document.getElementById("ink");
-      var ctx = canvas.getContext("2d");
-      var COLORS = ["#FFDE38", "#8CE99A", "#FFB3D1", "#9BD3FF", "#FFC078", "#D0BFFF"];
-      var HOLD = 1100;   // ms a stroke stays solid after the pen lifts
-      var FADE = 1300;   // ms it takes to fade away
-      var GAP = 280;     // pause that starts a fresh stroke (and next color)
+      hl.classList.add("hold"); // keep the sweep at 0 until the pen moves
+      // safety net: whatever happens, the headline ends up highlighted
+      setTimeout(function () { hl.classList.add("sweep"); }, 4500);
 
-      var strokes = [];
-      var current = null;
-      var colorIdx = 0;
-      var raf = null;
-      var userStrokes = 0;
-      var hint = document.getElementById("inkHint");
+      function tf(x, y, r) { return "translate(" + x + "px," + y + "px) rotate(" + r + "deg)"; }
 
-      function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(innerWidth * dpr);
-        canvas.height = Math.round(innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-      }
-      resize();
-      addEventListener("resize", resize);
-
-      function ensureLoop() { if (!raf) raf = requestAnimationFrame(tick); }
-
-      function tick() {
-        raf = null;
-        var t = performance.now();
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        strokes = strokes.filter(function (s) { return t - s.end < HOLD + FADE; });
-        for (var k = 0; k < strokes.length; k++) {
-          var s = strokes[k];
-          if (s.pts.length < 2) continue;
-          var age = t - s.end;
-          ctx.globalAlpha = 0.55 * (age <= HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / FADE));
-          ctx.strokeStyle = s.c;
-          ctx.lineWidth = s.w;
-          ctx.beginPath();
-          ctx.moveTo(s.pts[0].x, s.pts[0].y);
-          for (var i = 1; i < s.pts.length - 1; i++) {
-            var mx = (s.pts[i].x + s.pts[i + 1].x) / 2;
-            var my = (s.pts[i].y + s.pts[i + 1].y) / 2;
-            ctx.quadraticCurveTo(s.pts[i].x, s.pts[i].y, mx, my);
-          }
-          ctx.stroke();
+      function play() {
+        var w = hl.offsetWidth;
+        if (!w) { hl.classList.remove("hold"); return; }
+        if (/pen=done/.test(location.search)) { // end-state for visual QA
+          hl.classList.add("sweep");
+          toast.classList.add("show");
+          return;
         }
-        ctx.globalAlpha = 1;
-        if (strokes.length) ensureLoop();
-      }
 
-      function newStroke(color) {
-        var s = {
-          pts: [],
-          c: color || COLORS[colorIdx++ % COLORS.length],
-          w: 22 + Math.random() * 8,
-          end: performance.now()
+        // 1 — pen pops in at the left edge of the phrase
+        pen.animate(
+          [
+            { opacity: 0, transform: tf(0, -18, -14) + " scale(.4)" },
+            { opacity: 1, transform: tf(0, 0, 0) + " scale(1)" }
+          ],
+          { duration: 380, easing: "cubic-bezier(.34,1.56,.5,1)", fill: "forwards" }
+        ).onfinish = function () {
+          if (/pen=hold/.test(location.search)) return; // freeze for visual QA
+
+          // 2 — glide across while the marker stroke chases the nib
+          hl.classList.add("sweep");
+          pen.animate(
+            [
+              { transform: tf(0, 0, 0) },
+              { transform: tf(w * 0.25, -4, -2.5) },
+              { transform: tf(w * 0.5, 2, 2) },
+              { transform: tf(w * 0.75, -3, -2) },
+              { transform: tf(w, 0, 0) }
+            ],
+            { duration: 950, easing: "linear", fill: "forwards" }
+          ).onfinish = function () {
+
+            // 3 — lift off with a flick, then the save toast
+            pen.animate(
+              [
+                { opacity: 1, transform: tf(w, 0, 0) },
+                { opacity: 0, transform: tf(w + 26, -34, 14) + " scale(.85)" }
+              ],
+              { duration: 340, easing: "ease-out", fill: "forwards" }
+            );
+            toast.classList.add("show");
+            setTimeout(function () { toast.classList.remove("show"); }, 2600);
+          };
         };
-        strokes.push(s);
-        if (strokes.length > 40) strokes.shift();
-        return s;
       }
 
-      function addPoint(s, x, y) {
-        s.pts.push({ x: x, y: y });
-        s.end = performance.now();
-        if (s.pts.length > 500) s.pts.splice(0, s.pts.length - 500);
-        ensureLoop();
-      }
-
-      addEventListener("pointermove", function (e) {
-        if (e.pointerType === "touch") return; // don't fight scrolling on phones
-        var t = performance.now();
-        if (!current || t - current.end > GAP) {
-          current = newStroke();
-          if (++userStrokes === 3 && hint) hint.classList.add("bye");
-        }
-        addPoint(current, e.clientX, e.clientY);
-      }, { passive: true });
-
-      setTimeout(function () { if (hint) hint.classList.add("bye"); }, 11000);
-
-      // scripted intro: a wobbly hand-drawn ring around "first highlight"
-      function playIntro() {
-        var el = document.querySelector(".page-hero .hl");
-        if (!el) return;
-        var r = el.getBoundingClientRect();
-        if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
-        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var rx = r.width / 2 + 26, ry = r.height / 2 + 20;
-        var pts = [];
-        var start = -Math.PI * 0.62, sweep = Math.PI * 2.28; // a loop and a bit
-        for (var i = 0; i <= 90; i++) {
-          var th = start + sweep * (i / 90);
-          var wob = Math.sin(th * 3.1) * 4 + i * 0.12; // hand wobble + outward drift
-          pts.push({ x: cx + Math.cos(th) * (rx + wob), y: cy + Math.sin(th) * (ry + wob * 0.6) });
-        }
-        var s = newStroke("#FFB3D1");
-        s.w = 12;
-        var i2 = 0;
-        (function step() {
-          for (var n = 0; n < 3 && i2 < pts.length; n++, i2++) addPoint(s, pts[i2].x, pts[i2].y);
-          if (i2 < pts.length) requestAnimationFrame(step);
-        })();
-      }
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () { setTimeout(playIntro, 500); });
+        document.fonts.ready.then(function () { setTimeout(play, 450); });
       } else {
-        setTimeout(playIntro, 900);
+        setTimeout(play, 800);
       }
     })();
   </script>

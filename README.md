@@ -11,7 +11,8 @@ No build step, no dependencies — pure HTML/CSS/JS.
 | `/` | Homepage — hero with animated browser demo, live try-it highlighter, features, AI section, real Chrome Web Store reviews, FAQ |
 | `/billing/` | Pricing — Free vs Pro ($2.99/mo or $29.99/yr), monthly/yearly toggle, 2-week-trial messaging |
 | `/billing/success/` | Post-checkout confirmation (confetti included) |
-| `/welcome/` | Post-install onboarding (the extension opens `/welcome` after install) |
+| `/billing/cancel/` | Graceful cancellation walkthrough (Stripe portal steps, what you keep, save-offer) |
+| `/welcome/` | Post-install onboarding (the extension opens `/welcome` after install) — a pen animation highlights the headline on load |
 | `/privacy-policy.html` | Privacy policy |
 
 ## Deploying
