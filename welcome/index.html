@@ -46,9 +46,33 @@
       background: #fff; border: 2px solid var(--ink); border-radius: 18px;
       box-shadow: var(--shadow-card); text-align: left;
     }
+    /* highlighter-cursor ink layer */
+    #ink {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 1500;
+      mix-blend-mode: multiply;
+    }
+    .ink-hint {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px);
+      z-index: 1600; pointer-events: none;
+      background: var(--ink); color: var(--paper);
+      font-size: 14px; font-weight: 600;
+      padding: 11px 20px; border-radius: 999px;
+      box-shadow: 0 12px 30px -10px rgba(22,21,15,.5);
+      opacity: 0;
+      animation: hintIn .6s var(--ease-spring) 1.4s forwards;
+      transition: opacity .5s, transform .5s;
+      max-width: calc(100vw - 48px); text-align: center;
+    }
+    @keyframes hintIn { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    .ink-hint.bye { opacity: 0 !important; transform: translateX(-50%) translateY(20px); animation: none; }
+    @media (prefers-reduced-motion: reduce), (hover: none) { .ink-hint { display: none; } }
   </style>
 </head>
 <body>
+
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div class="ink-hint" id="inkHint" aria-hidden="true">🖍️ Your cursor is a highlighter now — scribble anywhere</div>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
@@ -156,6 +180,125 @@
     if (/Mac|iP(hone|ad|od)/.test(navigator.platform)) {
       document.querySelectorAll(".kbd[data-mod]").forEach(function (k) { k.textContent = "⌘"; });
     }
+
+    // Install celebration — your cursor is a highlighter.
+    // Mouse movement lays down marker ink that fades like it's drying;
+    // on load, a scripted stroke circles "first highlight".
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      var canvas = document.getElementById("ink");
+      var ctx = canvas.getContext("2d");
+      var COLORS = ["#FFDE38", "#8CE99A", "#FFB3D1", "#9BD3FF", "#FFC078", "#D0BFFF"];
+      var HOLD = 1100;   // ms a stroke stays solid after the pen lifts
+      var FADE = 1300;   // ms it takes to fade away
+      var GAP = 280;     // pause that starts a fresh stroke (and next color)
+
+      var strokes = [];
+      var current = null;
+      var colorIdx = 0;
+      var raf = null;
+      var userStrokes = 0;
+      var hint = document.getElementById("inkHint");
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(innerWidth * dpr);
+        canvas.height = Math.round(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+      resize();
+      addEventListener("resize", resize);
+
+      function ensureLoop() { if (!raf) raf = requestAnimationFrame(tick); }
+
+      function tick() {
+        raf = null;
+        var t = performance.now();
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        strokes = strokes.filter(function (s) { return t - s.end < HOLD + FADE; });
+        for (var k = 0; k < strokes.length; k++) {
+          var s = strokes[k];
+          if (s.pts.length < 2) continue;
+          var age = t - s.end;
+          ctx.globalAlpha = 0.55 * (age <= HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / FADE));
+          ctx.strokeStyle = s.c;
+          ctx.lineWidth = s.w;
+          ctx.beginPath();
+          ctx.moveTo(s.pts[0].x, s.pts[0].y);
+          for (var i = 1; i < s.pts.length - 1; i++) {
+            var mx = (s.pts[i].x + s.pts[i + 1].x) / 2;
+            var my = (s.pts[i].y + s.pts[i + 1].y) / 2;
+            ctx.quadraticCurveTo(s.pts[i].x, s.pts[i].y, mx, my);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        if (strokes.length) ensureLoop();
+      }
+
+      function newStroke(color) {
+        var s = {
+          pts: [],
+          c: color || COLORS[colorIdx++ % COLORS.length],
+          w: 22 + Math.random() * 8,
+          end: performance.now()
+        };
+        strokes.push(s);
+        if (strokes.length > 40) strokes.shift();
+        return s;
+      }
+
+      function addPoint(s, x, y) {
+        s.pts.push({ x: x, y: y });
+        s.end = performance.now();
+        if (s.pts.length > 500) s.pts.splice(0, s.pts.length - 500);
+        ensureLoop();
+      }
+
+      addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return; // don't fight scrolling on phones
+        var t = performance.now();
+        if (!current || t - current.end > GAP) {
+          current = newStroke();
+          if (++userStrokes === 3 && hint) hint.classList.add("bye");
+        }
+        addPoint(current, e.clientX, e.clientY);
+      }, { passive: true });
+
+      setTimeout(function () { if (hint) hint.classList.add("bye"); }, 11000);
+
+      // scripted intro: a wobbly hand-drawn ring around "first highlight"
+      function playIntro() {
+        var el = document.querySelector(".page-hero .hl");
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var rx = r.width / 2 + 26, ry = r.height / 2 + 20;
+        var pts = [];
+        var start = -Math.PI * 0.62, sweep = Math.PI * 2.28; // a loop and a bit
+        for (var i = 0; i <= 90; i++) {
+          var th = start + sweep * (i / 90);
+          var wob = Math.sin(th * 3.1) * 4 + i * 0.12; // hand wobble + outward drift
+          pts.push({ x: cx + Math.cos(th) * (rx + wob), y: cy + Math.sin(th) * (ry + wob * 0.6) });
+        }
+        var s = newStroke("#FFB3D1");
+        s.w = 12;
+        var i2 = 0;
+        (function step() {
+          for (var n = 0; n < 3 && i2 < pts.length; n++, i2++) addPoint(s, pts[i2].x, pts[i2].y);
+          if (i2 < pts.length) requestAnimationFrame(step);
+        })();
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { setTimeout(playIntro, 500); });
+      } else {
+        setTimeout(playIntro, 900);
+      }
+    })();
   </script>
 </body>
 </html>
